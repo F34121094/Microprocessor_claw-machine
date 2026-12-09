@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>木材裁切清單</title>
+<meta name="claude:search" content="A woodworking cut list for a homemade claw machine: every wooden part drawn to shape with its length and width marked, grouped by plywood thickness, plus a purchase summary for posts and plywood sheets. Like a cutting sheet a carpenter or hardware store uses to cut boards to size.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 給建材行老闆看的施工單，清楚、好對照
+   IDEA: 一張木工裁切單，每片板子一張小卡
+   PICTURE: 每片木材的實際外形與尺寸標註
+   COLOUR and TYPE: 白底、墨黑線條、夾板木色填色，安全橘標註尺寸；Noto Sans TC
+   LAYOUT: 標題與採購摘要在上，依厚度分組的零件卡片網格 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161514);--ink:light-dark(#1b1a18,#ecebe7);--mute:light-dark(#66635d,#a6a29a);--line:light-dark(#e4e1db,#2e2c29);--card:light-dark(#faf9f7,#1f1e1c);--wood:light-dark(#ecd9bb,#6e5636);--woodline:light-dark(#9a7444,#d9b98c);--acc:#d9480f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px;font-weight:700}
+h2{font-size:20px;margin:0 0 14px;font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-size:14px;color:var(--mute);font-weight:400}
+.sub{color:var(--mute);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:8px">
+<h1>夾娃娃機木材裁切清單</h1>
+<p class="sub">單位：公分（cm）。柱子 3 × 5 cm 角材，所有板材 3 mm。每片都畫出實際外形並標上長寬，可以直接拿給建材行老闆代裁。</p>
+</header>
+
+<style>
+.buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.buy div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.buy b{display:block;font-size:15px}
+.buy span{color:var(--mute);font-size:14px}
+</style>
+<section class="band" style="padding-top:8px">
+<h2>採購摘要</h2>
+<div class="buy" id="buy"></div>
+</section>
+
+<style>
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:8px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.part header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.part header b{font-size:15px}
+.qty{font-size:13px;white-space:nowrap;color:var(--acc);font-weight:700}
+.part p{margin:0;font-size:13px;color:var(--mute)}
+.part svg{width:100%;height:220px;display:block}
+.part .sz{font-size:14px;white-space:nowrap}
+</style>
+<section class="band" style="padding-top:8px" id="groups"></section>
+
+<style>
+.tips{border-top:1px solid var(--line)}
+.tips ol{margin:0;padding-left:1.3em}.tips li{margin-bottom:8px}
+</style>
+<section class="band tips">
+<h2>給老闆的備註</h2>
+<ol>
+<li>全部是 3 mm 夾板，適合雷射切割。底板（45 × 45）和平台 B（42 × 45）超過常見的 60 × 40 cm 雷切台面，這兩片請建材行代裁或用大台面的雷切機。</li>
+<li>平台 B 的三個缺口都是從板子邊緣切進去的，雷切或線鋸都能切。</li>
+<li>斜坡是斜放的，兩端不用切斜角，直接切成長方形即可。</li>
+<li>3 mm 很薄，組裝以木工膠為主，短螺絲要先鑽引孔。</li>
+</ol>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=(w,h)=>[[0,0],[w,0],[w,h],[0,h]];
+const rectDims=(w,h)=>[{a:[0,h],b:[w,h],o:[0,1],t:w},{a:[0,0],b:[0,h],o:[-1,0],t:h}];
+const groups=[
+{t:'角材',d:'3 × 5 cm 角材',parts:[
+{n:'柱子',q:4,note:'側面圖，5 cm 寬面朝左右。立在 3 mm 底板上，總高 50',w:5,h:49.7}]},
+{t:'3 mm 夾板',d:'所有板材統一 3 mm，可雷射切割',parts:[
+{n:'底板',q:1,note:'四根柱子從下方鎖上來',w:45,h:45},
+{n:'左、右側板',q:2,note:'鎖在柱子 5 cm 寬面上，從平台頂面做到 50 cm',w:45,h:40},
+{n:'後板',q:1,note:'鎖在柱子外側，蓋住側板邊緣，可拆',w:45.6,h:40},
+{n:'平台 B（主體）',q:1,note:'俯視，上方為後、下方為前。右側兩角各切 3 × 5（左右 3、前後 5），左前切出口缺口 14 × 19',w:42,h:45,
+pts:[[0,0],[39,0],[39,5],[42,5],[42,40],[39,40],[39,45],[14,45],[14,26],[0,26]],
+dims:[{a:[0,0],b:[42,0],o:[0,-1],t:42},{a:[42,0],b:[42,45],o:[1,0],t:45},{a:[0,0],b:[0,26],o:[-1,0],t:26},{a:[0,26],b:[0,45],o:[-1,0],t:19},{a:[0,45],b:[14,45],o:[0,1],t:14},{a:[14,45],b:[39,45],o:[0,1],t:25}],
+marks:[['後',21,-0.2],['前',26.5,44.6],['出口',7,35.5]]},
+{n:'平台 A（左側長條）',q:1,note:'夾在兩根左柱之間',w:3,h:35},
+{n:'前擋板',q:1,note:'立在平台上、對齊前緣，從洞口右側到右前柱',w:25,h:5.5},
+{n:'斜坡',q:1,note:'斜放在出口洞下方',w:14,h:18.6},
+{n:'斜坡側板',q:1,note:'出口右側，立在底板上',w:19,h:9.4},
+{n:'前方下板',q:1,note:'封住出口右側的前面',w:25,h:9.4},
+{n:'左下擋板',q:1,note:'出口洞左側，立在底板上',w:14,h:9.4},
+{n:'洞口擋板（後）',q:1,note:'平台上，洞口後方',w:14,h:5.5},
+{n:'洞口擋板（右）',q:1,note:'平台上，洞口右側',w:19,h:5.5},
+{n:'出口擋邊',q:1,note:'出口最前方，立在底板上，擋住扭蛋不彈出',w:14,h:5.5}]}];
+
+const fmt=v=>String(+v.toFixed(1));
+function svg(p){
+const pts=p.pts||R(p.w,p.h),dims=p.dims||rectDims(p.w,p.h);
+const VW=300,VH=220,pad=40,s=Math.min((VW-pad*2)/p.w,(VH-pad*2)/p.h);
+const ox=(VW-p.w*s)/2,oy=(VH-p.h*s)/2,X=x=>ox+x*s,Y=y=>oy+y*s;
+let o=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${esc(p.n)} 外形與尺寸">`;
+o+=`<polygon points="${pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="var(--wood)" stroke="var(--woodline)" stroke-width="1.5"/>`;
+dims.forEach(d=>{const off=16,ax=X(d.a[0])+d.o[0]*off,ay=Y(d.a[1])+d.o[1]*off,bx=X(d.b[0])+d.o[0]*off,by=Y(d.b[1])+d.o[1]*off;
+const hor=d.o[1]!==0,tk=5;
+o+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--acc)" stroke-width="1"/>`;
+o+=hor?`<line x1="${ax}" y1="${ay-tk}" x2="${ax}" y2="${ay+tk}" stroke="var(--acc)"/><line x1="${bx}" y1="${by-tk}" x2="${bx}" y2="${by+tk}" stroke="var(--acc)"/>`
+:`<line x1="${ax-tk}" y1="${ay}" x2="${ax+tk}" y2="${ay}" stroke="var(--acc)"/><line x1="${bx-tk}" y1="${by}" x2="${bx+tk}" y2="${by}" stroke="var(--acc)"/>`;
+const mx=(ax+bx)/2,my=(ay+by)/2,lbl=fmt(d.t);
+o+=hor?`<text x="${mx}" y="${my+(d.o[1]>0?15:-6)}" text-anchor="middle" font-size="13" fill="var(--acc)" font-weight="700">${lbl}</text>`
+:`<text x="${mx+(d.o[0]>0?7:-7)}" y="${my+4}" text-anchor="${d.o[0]>0?'start':'end'}" font-size="13" fill="var(--acc)" font-weight="700">${lbl}</text>`;});
+(p.marks||[]).forEach(m=>{o+=`<text x="${X(m[1])}" y="${Y(m[2])+(m[0]==='後'?14:-4)}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(m[0])}</text>`;});
+return o+'</svg>';}
+
+document.getElementById('groups').innerHTML=groups.map(g=>`<h2>${esc(g.t)}<small>${esc(g.d)}</small></h2><div class="parts">${g.parts.map(p=>`<article class="part"><header><b>${esc(p.n)}</b><span class="qty">× ${p.q}</span></header>${svg(p)}<div class="sz">${fmt(p.w)} × ${fmt(p.h)} cm</div><p>${esc(p.note)}</p></article>`).join('')}</div>`).join('');
+
+const area=t=>groups.find(g=>g.t===t).parts.reduce((a,p)=>a+p.w*p.h*p.q,0);
+const sheet=91*182;
+const buy=[
+['角材 3 × 5 cm','4 根 × 49.7 cm，一支 8 尺（約 240 cm）就夠'],
+['3 mm 夾板（3×6 尺）',`全部零件約 ${Math.round(area('3 mm 夾板'))} cm²，佔一片 3×6 尺的 ${Math.round(area('3 mm 夾板')/sheet*100)}%，一片就夠`]];
+document.getElementById('buy').innerHTML=buy.map(b=>`<div><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

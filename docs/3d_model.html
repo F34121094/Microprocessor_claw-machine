@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夾娃娃機 3D 模型</title>
+<meta name="claude:search" content="A rotatable 3D model of a homemade claw machine: a wooden frame 45 by 45 by 50 cm with a plywood platform, a front-left prize hole with a chute, a low wooden front board, and a perforated-steel XY gantry on top driven by belts and drawer slides. Sliders move the claw in X, Y and Z, toggles hide panels, and a cut list gives every wooden part's size. Like a CAD preview or an assembly drawing for a DIY arcade crane game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 工作室組裝圖，冷靜、精準，像一份木作施工說明
+   IDEA: 一張可以轉動的 CAD 組裝預覽圖
+   PICTURE: 佔滿第一屏的 3D 機台，零件直接在圖上編號
+   COLOUR and TYPE: 白底、墨黑字、夾板木色為主，安全橘點出爪子與可夾範圍；Noto Sans TC
+   LAYOUT: 小標題在上，3D 圖滿版，控制列緊貼圖下，裁切表與組裝重點在後 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161514);--ink:light-dark(#1b1a18,#ecebe7);--mute:light-dark(#66635d,#a6a29a);--line:light-dark(#e4e1db,#2e2c29);--panel:light-dark(#f4f2ee,#1f1e1c);--wood:#d9b98c;--acc:#e8590c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:22px;margin:0 0 14px;font-weight:700}
+.sub{color:var(--mute);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px">
+<h1>夾娃娃機框架 3D 模型</h1>
+<p class="sub">45 × 45 × 50 cm 木作框架，整合組員的洞洞鐵 XY 平台設計。拖曳旋轉、滾輪縮放，用下方滑桿移動爪子。</p>
+</header>
+
+<style>
+.view{position:relative;height:clamp(420px,62vh,640px);background:var(--panel);border-radius:14px;overflow:hidden;cursor:grab;touch-action:none}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:none;font-size:12px;line-height:1;padding:4px 7px;border-radius:99px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.tag b{color:var(--acc);margin-right:4px}
+.hide-tags .tag{display:none}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 24px;margin-top:16px}
+.ctrl label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.ctrl label span{display:flex;justify-content:space-between;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.row button,.chk{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.row button:focus-visible,.chk:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.chk input{accent-color:var(--acc);width:16px;height:16px}
+.sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+#msg{color:var(--mute);font-size:14px;margin-top:10px}
+</style>
+<section class="band" style="padding-top:0">
+<div class="view" id="view"><div id="tags"></div></div>
+<div class="ctrl">
+<label>X 左右 <span><em>原點 → 右</em><output id="ox">0 cm</output></span><input id="sx" type="range" min="0" max="20" step="0.5" value="10"></label>
+<label>Y 前後 <span><em>原點 → 後</em><output id="oy">0 cm</output></span><input id="sy" type="range" min="0" max="20" step="0.5" value="10"></label>
+<label>Z 下爪 <span><em>收起 → 放下</em><output id="oz">0 cm</output></span><input id="sz" type="range" min="0" max="30" step="0.5" value="0"></label>
+</div>
+<div class="row">
+<button data-cam="iso">斜視</button><button data-cam="front">正面</button><button data-cam="top">俯視</button><button data-cam="side">右側</button>
+<span class="sep"></span>
+<label class="chk"><input type="checkbox" id="tWood" checked>外殼木板</label>
+<label class="chk"><input type="checkbox" id="tXY" checked>XY 平台</label>
+<label class="chk"><input type="checkbox" id="tReach" checked>可夾範圍</label>
+<label class="chk"><input type="checkbox" id="tTag" checked>標籤</label>
+</div>
+<p id="msg">載入 3D 模型中…</p>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.sz{white-space:nowrap}
+.hl td{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+ol{margin:0;padding-left:1.3em}ol li{margin-bottom:10px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band grid2" style="border-top:1px solid var(--line)">
+<div>
+<h2>裁切清單</h2>
+<table class="stack"><thead><tr><th>#</th><th>零件</th><th>尺寸（cm）</th><th>數量</th><th>材料</th></tr></thead><tbody id="cut"></tbody></table>
+<p class="note">橘底為這次修改過的項目：柱子改為 3 × 5 cm，全部木板改用 3 mm 夾板。</p>
+</div>
+<div>
+<h2>組裝重點</h2>
+<ol>
+<li>柱子改用 3 × 5 cm 角材，5 cm 寬面朝左右，側板鎖在寬面上比較好固定。外框仍是 45 × 45，洞洞鐵 XY 框直接鎖在柱子頂端。</li>
+<li>所有木板改用 3 mm 夾板，可以雷射切割。3 mm 很薄，組裝以木工膠為主，短螺絲或細釘為輔，螺絲要先鑽引孔。</li>
+<li>平台 3 mm、跨距約 39 cm，中間容易下凹：建議在平台底面黏兩條補強木條，或在中央加一根支撐條。</li>
+<li>平台分兩片：A 是左側 3 cm 長條，B 是主體，三個缺口都從邊緣切入；兩片都放在 8 個 L 型角鐵上。</li>
+<li>側板、後板從平台頂面（10 cm）做到 50 cm，底部留空放電路；出口洞兩側由斜坡側板、左下擋板封住，前方由出口擋邊擋住。</li>
+<li>正面只有一片前擋板，立在平台上，從洞口右側到右前柱；上方開放，可以直接看到爪子運作。</li>
+<li>爪子可夾範圍約 20 × 20 cm（橘色區域），扭蛋直徑 5 cm，約 15 顆。</li>
+<li>馬達驅動待確認：28BYJ-48 一般配 ULN2003，與先前規劃的 A4988 不同，會影響 PIC 腳位分配。</li>
+</ol>
+<p class="note">XY 平台依組員設計圖簡化繪製，皮帶輪、滑軌位置為示意。</p>
+</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const cut=[
+['1','柱子（5 cm 寬面朝左右）','3 × 5 × 49.7','4','角材',1],
+['2','底板','45 × 45','1','3 mm 夾板',1],
+['3','平台 A（左側長條）','3 × 35','1','3 mm 夾板',1],
+['4','平台 B（主體）','42 × 45，右側兩角切 3 × 5，左前角切 14 × 19','1','3 mm 夾板',1],
+['5','左、右側板（底部 10 cm 留空）','45 × 40','2','3 mm 夾板',1],
+['6','後板（可拆，底部留空）','45.6 × 40','1','3 mm 夾板',1],
+['7','左下擋板（出口洞左側）','14 × 9.4','1','3 mm 夾板',1],
+['8','前方下板（出口右側封住）','25 × 9.4','1','3 mm 夾板',1],
+['9','洞口擋板（後、右）','14 × 5.5、19 × 5.5','各 1','3 mm 夾板',1],
+['10','斜坡','14 × 18.6','1','3 mm 夾板',1],
+['11','斜坡側板','19 × 9.4','1','3 mm 夾板',1],
+['12','出口擋邊','14 × 5.5','1','3 mm 夾板',1],
+['13','前擋板（平台上，洞口右側到右前柱）','25 × 5.5','1','3 mm 夾板',1],
+['14','L 型角鐵（托平台）','小型','8','五金',0],
+['15','其他五金','木工膠、短木螺絲或細釘','—','',1]];
+const L=['#','零件','尺寸','數量','材料'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cut').innerHTML=cut.map(r=>`<tr class="${r[5]?'hl':''}"><td data-l="${L[0]}">${esc(r[0])}</td><td data-l="${L[1]}">${esc(r[1])}</td><td class="sz" data-l="${L[2]}">${esc(r[2])}</td><td class="n" data-l="${L[3]}">${esc(r[3])}</td><td data-l="${L[4]}">${esc(r[4])}</td></tr>`).join('');
+
+const msg=document.getElementById('msg');
+if(!window.THREE||!THREE.OrbitControls){msg.textContent='3D 函式庫載入失敗，請重新整理頁面。';}
+else{
+msg.textContent='';
+const view=document.getElementById('view'),tagsEl=document.getElementById('tags');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,1,2000);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));view.insertBefore(r.domElement,tagsEl);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.target.set(0,24,0);
+scene.add(new THREE.AmbientLight(0xffffff,0.62));
+const dl=new THREE.DirectionalLight(0xffffff,0.65);dl.position.set(60,110,80);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.22);dl2.position.set(-70,40,-50);scene.add(dl2);
+const C={post:0xb07a4a,ply:0xd9b98c,thin:0xe3c9a2,acr:0x85b7eb,steel:0x8a8a84,dark:0x3d3d3a,belt:0x2c2c2a,acc:0xe8590c,coin:0xc9a27a,red:0xe24b4a,green:0x1d9e75};
+const groups={wood:new THREE.Group(),door:new THREE.Group(),xy:new THREE.Group(),reach:new THREE.Group(),base:new THREE.Group()};
+Object.values(groups).forEach(g=>scene.add(g));
+function box(g,w,h,d,x,y,z,color,o){o=o||{};const tr=!!o.op;
+const m=new THREE.MeshLambertMaterial({color,transparent:tr,opacity:o.op||1,depthWrite:!tr,emissive:o.em||0x000000});
+const geo=new THREE.BoxGeometry(w,h,d),mesh=new THREE.Mesh(geo,m);mesh.position.set(x,y,z);if(o.rx)mesh.rotation.x=o.rx;if(o.rz)mesh.rotation.z=o.rz;
+mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:tr?0x378add:0x4a4945,transparent:true,opacity:tr?0.8:0.3})));
+g.add(mesh);return mesh;}
+function cyl(g,rad,h,x,y,z,color,axis){const geo=new THREE.CylinderGeometry(rad,rad,h,24),m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);if(axis==='x')m.rotation.z=Math.PI/2;if(axis==='z')m.rotation.x=Math.PI/2;g.add(m);return m;}
+const B=groups.base,W=groups.wood,D=groups.door,X=groups.xy,R=groups.reach;
+box(B,45,0.3,45,0,0.15,0,C.ply);
+for(const sx of[-1,1])for(const sz of[-1,1])box(B,3,49.7,5,sx*21,25.15,sz*20,C.post);
+for(const sx of[-1,1])for(const sz of[-1,1]){box(B,1.2,1.6,2.4,sx*18.9,8.9,sz*20,C.steel);box(B,2.4,1.6,1.2,sx*21,8.9,sz*16.9,C.steel);}
+box(B,25,0.3,45,7,9.85,0,C.ply);box(B,14,0.3,26,-12.5,9.85,-9.5,C.ply);box(B,3,0.3,35,21,9.85,0,C.ply);
+box(B,3,0.3,35,-21,9.85,0,0xc9a477);
+box(B,14,5.5,0.3,-12.5,12.75,3.35,C.acc);box(B,0.3,5.5,19,-5.35,12.75,13,C.acc);
+box(B,14,0.3,18.6,-12.5,4.9,12.25,C.ply,{rx:Math.atan2(6.2,17.5)});
+box(B,0.3,9.4,19,-5.35,5,13,C.ply);
+box(B,25,9.4,0.3,7,5,22.35,C.ply);box(B,14,5.5,0.3,-12.5,3.05,22.35,C.acc);
+box(B,0.3,9.4,14,-19.35,5,10.5,C.ply);
+{const cr=2.5,cols=[0xed93b1,0x5dcaa5,0xfac775,0x85b7eb,0xafa9ec],
+pos=[[-9,-7],[-3.5,-7],[2,-7],[7.5,-7],[-9,-1.5],[-3.5,-1.5],[2,-1.5],[7.5,-1.5],[1,4],[6.5,4],[1,9.5],[6.5,9.5],[-6.25,-4.25,1],[-0.75,-4.25,1],[4.75,-4.25,1]];
+const top=new THREE.SphereGeometry(cr,24,12,0,Math.PI*2,0,Math.PI/2),bot=new THREE.SphereGeometry(cr,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2);
+pos.forEach((p,i)=>{const y=10+cr+(p[2]?cr*1.42:0);
+const a=new THREE.Mesh(top,new THREE.MeshLambertMaterial({color:cols[i%5],transparent:true,opacity:0.85}));
+const b=new THREE.Mesh(bot,new THREE.MeshLambertMaterial({color:0xf4f2ee}));
+a.position.set(p[0],y,p[1]);b.position.set(p[0],y,p[1]);B.add(a);B.add(b);});}
+box(W,0.3,40,45,-22.65,30,0,C.thin);box(W,0.3,40,45,22.65,30,0,C.thin);box(W,45.6,40,0.3,0,30,-22.65,C.thin);
+box(B,25,5.5,0.3,7,12.75,22.35,C.acc);
+box(B,14,22,22,30.5,11,2,C.coin);box(B,4,0.4,0.6,30.5,22.2,2,C.belt);box(B,8,3.6,0.6,30.5,17,13.2,0x2f6b4f,{em:0x113322});
+box(X,45,2,2.5,0,51,21.25,C.steel);box(X,45,2,2.5,0,51,-21.25,C.steel);box(X,2.5,2,40,21.25,51,0,C.steel);box(X,2.5,2,40,-21.25,51,0,C.steel);
+for(const s of[-1,1]){box(X,1.2,1.6,20,s*18.5,50.6,9,C.dark);
+box(X,0.25,1,38,s*23.3,51,0,C.belt);box(X,0.25,1,38,s*25.7,51,0,C.belt);
+cyl(X,1.2,1.2,s*24.5,51,-19,C.steel);cyl(X,1.2,1.2,s*24.5,51,19,C.steel);
+cyl(X,1.4,1.9,s*24.5,52.8,-19,0xb5d4f4);}
+box(X,36,0.3,1,0,49.2,-20,0xfff1c2,{em:0x8a6a10});
+const ySlideL=box(X,0.9,1,1,-18.5,50.6,0,0x9a9a94),ySlideR=box(X,0.9,1,1,18.5,50.6,0,0x9a9a94);
+const beam=new THREE.Group();X.add(beam);
+box(beam,49,1.6,3,0,52,0,C.steel);box(beam,1.6,1.8,1.6,-23.3,52,0,C.dark);box(beam,1.6,1.8,1.6,23.3,52,0,C.dark);
+box(beam,34,0.25,1,0,52.2,-2.6,C.belt);box(beam,34,0.25,1,0,52.2,-3.8,C.belt);
+cyl(beam,1.2,1.2,-17,52.2,-3.2,C.steel);cyl(beam,1.4,1.9,-17,54,-3.2,0xb5d4f4);cyl(beam,1.2,1.2,17,52.2,-3.2,C.steel);
+box(beam,36,1,1.2,0,50.6,2.4,C.dark);box(beam,1.4,1,1.4,-18.5,50,3.6,C.red);
+box(B,1.4,1,1.4,-18.5,49.6,20,C.red);
+const car=new THREE.Group();X.add(car);
+box(car,6,2.5,7,0,49.6,0,0xfae2c4);cyl(car,1,3,0,51.6,0,C.steel,'x');
+const str=box(car,0.2,1,0.2,0,40,0,C.belt);
+const claw=new THREE.Group();car.add(claw);
+cyl(claw,1.6,2.5,0,0,0,C.steel);
+for(let i=0;i<3;i++){const a=i*2*Math.PI/3,p=new THREE.Group();p.rotation.y=a;claw.add(p);box(p,0.6,5.5,0.8,2.6,-2.8,0,C.dark,{rz:-0.45});}
+const zone=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshBasicMaterial({color:C.acc,transparent:true,opacity:0.18,depthWrite:false,side:THREE.DoubleSide}));
+zone.rotation.x=-Math.PI/2;zone.position.set(-2.5,10.08,0.5);R.add(zone);
+const ze=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(20,20)),new THREE.LineBasicMaterial({color:C.acc}));ze.rotation.x=-Math.PI/2;ze.position.copy(zone.position);R.add(ze);
+const ring=new THREE.Mesh(new THREE.RingGeometry(4.6,5,40),new THREE.MeshBasicMaterial({color:C.acc,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;R.add(ring);
+const st={x:10,y:10,z:0};
+function place(){
+const cx=-12.5+st.x,cz=10.5-st.y,bz=cz-1.5,cy=46-st.z;
+beam.position.z=bz;car.position.set(cx,0,bz+1.5);
+claw.position.set(0,cy,0);
+const top=48.4,len=Math.max(top-(cy+1.25),0.3);str.scale.y=len;str.position.y=top-len/2;
+for(const s of[ySlideL,ySlideR]){const a=bz-1,b=19,l=Math.max(b-a,1);s.scale.z=l;s.position.z=(a+b)/2;}
+ring.position.set(cx,10.1,cz);
+document.getElementById('ox').textContent=st.x+' cm';document.getElementById('oy').textContent=st.y+' cm';document.getElementById('oz').textContent=st.z+' cm';}
+for(const k of['x','y','z']){const el=document.getElementById('s'+k);st[k]=+el.value;el.addEventListener('input',()=>{st[k]=+el.value;place();});}
+place();
+const tags=[['1','柱子 3×5',()=>new THREE.Vector3(-21,30,20)],['2','平台',()=>new THREE.Vector3(12,10,-12)],['3','出口洞 14 cm',()=>new THREE.Vector3(-12.5,11,10.5)],['4','斜坡',()=>new THREE.Vector3(-12.5,4,20)],['5','前擋板',()=>new THREE.Vector3(8,13,22.4)],['6','洞洞鐵框',()=>new THREE.Vector3(10,51,-21.25)],['7','Y 皮帶',()=>new THREE.Vector3(24.5,51,-8)],['8','X 橫樑',()=>new THREE.Vector3(14,52,beam.position.z)],['9','爪子',()=>new THREE.Vector3(car.position.x,claw.position.y-6,car.position.z)],['10','投幣器 + LCD',()=>new THREE.Vector3(30.5,22,2)],['12','扭蛋 Ø5 cm',()=>new THREE.Vector3(7.5,16,-7)],['11','電路區（底部開放）',()=>new THREE.Vector3(12,4,-12)]];
+tagsEl.innerHTML=tags.map(t=>`<div class="tag"><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('');
+const tagNodes=[...tagsEl.children],v=new THREE.Vector3();
+const cams={iso:[[88,72,104],[0,24,0]],front:[[0,30,135],[0,26,0]],top:[[0,150,0.1],[0,0,0]],side:[[135,32,0],[0,26,0]]};
+function setCam(k){const c=cams[k];cam.position.set(...c[0]);ctl.target.set(...c[1]);ctl.update();}
+setCam('iso');
+document.querySelectorAll('[data-cam]').forEach(b=>b.addEventListener('click',()=>setCam(b.dataset.cam)));
+const tog={tWood:'wood',tXY:'xy',tReach:'reach'};
+for(const id in tog)document.getElementById(id).addEventListener('change',e=>{groups[tog[id]].visible=e.target.checked;});
+document.getElementById('tTag').addEventListener('change',e=>view.classList.toggle('hide-tags',!e.target.checked));
+function size(){const w=view.clientWidth,h=view.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(view);size();
+function loop(){ctl.update();r.render(scene,cam);
+const w=view.clientWidth,h=view.clientHeight;
+tags.forEach((t,i)=>{v.copy(t[2]()).project(cam);const n=tagNodes[i];
+const hide=v.z>1||false||((i===5||i===6||i===7||i===8)&&!groups.xy.visible);
+n.style.visibility=hide?'hidden':'visible';n.style.left=((v.x+1)/2*w)+'px';n.style.top=((1-v.y)/2*h)+'px';});
+requestAnimationFrame(loop);}
+loop();
+}
+}
+</script>
+</body>
+</html>
