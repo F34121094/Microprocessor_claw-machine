@@ -1,0 +1,8 @@
+# MPLAB X 編譯產物
+*.X/build/
+*.X/dist/
+*.X/nbproject/private/
+
+# 編輯器 / 系統
+.vscode/
+.DS_Store
