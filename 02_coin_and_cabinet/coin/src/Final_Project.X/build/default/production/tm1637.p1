@@ -1,136 +1,34 @@
 Version 4.0 HI-TECH Software Intermediate Code
-[t ~ __interrupt . k ]
-[t T41 __interrupt ]
-"6696 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6696:     struct {
-[s S275 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S275 . RBIF INT0IF TMR0IF RBIE INT0IE TMR0IE PEIE_GIEL GIE_GIEH ]
-"6706
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6706:     struct {
-[s S276 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S276 . . INT0F T0IF . INT0E T0IE PEIE GIE ]
-"6716
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6716:     struct {
-[s S277 :6 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S277 . . GIEL GIEH ]
-"6695
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6695: typedef union {
-[u S274 `S275 1 `S276 1 `S277 1 ]
-[n S274 . . . . ]
-"6722
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6722: extern volatile INTCONbits_t INTCONbits __attribute__((address(0xFF2)));
-[v _INTCONbits `VS274 ~T0 @X0 0 e@4082 ]
-"1311
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1311: extern volatile unsigned char LATD __attribute__((address(0xF8C)));
-[v _LATD `Vuc ~T0 @X0 0 e@3980 ]
-"6263
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6263: extern volatile unsigned char TMR0H __attribute__((address(0xFD7)));
-[v _TMR0H `Vuc ~T0 @X0 0 e@4055 ]
-"6256
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6256: extern volatile unsigned char TMR0L __attribute__((address(0xFD6)));
-[v _TMR0L `Vuc ~T0 @X0 0 e@4054 ]
-"275
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 275:     struct {
-[s S17 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S17 . RB0 RB1 RB2 RB3 RB4 RB5 RB6 RB7 ]
-"285
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 285:     struct {
-[s S18 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S18 . INT0 INT1 INT2 CCP2 KBI0 KBI1 KBI2 KBI3 ]
-"295
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 295:     struct {
-[s S19 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S19 . AN12 AN10 AN8 AN9 AN11 PGM PGC PGD ]
-"305
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 305:     struct {
-[s S20 :1 `uc 1 ]
-[n S20 . FLT0 ]
-"308
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 308:     struct {
-[s S21 :3 `uc 1 :1 `uc 1 ]
-[n S21 . . CCP2_PA2 ]
-"274
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 274: typedef union {
-[u S16 `S17 1 `S18 1 `S19 1 `S20 1 `S21 1 ]
-[n S16 . . . . . . ]
-"313
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 313: extern volatile PORTBbits_t PORTBbits __attribute__((address(0xF81)));
-[v _PORTBbits `VS16 ~T0 @X0 0 e@3969 ]
-"6172
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6172:     struct {
-[s S262 :3 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S262 . T0PS PSA T0SE T0CS T08BIT TMR0ON ]
-"6180
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6180:     struct {
-[s S263 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :2 `uc 1 :1 `uc 1 ]
-[n S263 . T0PS0 T0PS1 T0PS2 T0PS3 . T016BIT ]
-"6171
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6171: typedef union {
-[u S261 `S262 1 `S263 1 ]
-[n S261 . . . ]
-"6189
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6189: extern volatile T0CONbits_t T0CONbits __attribute__((address(0xFD5)));
-[v _T0CONbits `VS261 ~T0 @X0 0 e@4053 ]
-[p mainexit ]
-"6089
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6089:     struct {
-[s S259 :2 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 ]
-[n S259 . SCS IOFS OSTS IRCF IDLEN ]
-"6096
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6096:     struct {
-[s S260 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S260 . SCS0 SCS1 FLTS . IRCF0 IRCF1 IRCF2 ]
-"6088
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6088: typedef union {
-[u S258 `S259 1 `S260 1 ]
-[n S258 . . . ]
-"6106
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6106: extern volatile OSCCONbits_t OSCCONbits __attribute__((address(0xFD3)));
-[v _OSCCONbits `VS258 ~T0 @X0 0 e@4051 ]
-"4688
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 4688: extern volatile unsigned char ADCON1 __attribute__((address(0xFC1)));
-[v _ADCON1 `Vuc ~T0 @X0 0 e@4033 ]
-"1708
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1708:     struct {
-[s S66 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S66 . TRISB0 TRISB1 TRISB2 TRISB3 TRISB4 TRISB5 TRISB6 TRISB7 ]
-"1718
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1718:     struct {
-[s S67 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S67 . RB0 RB1 RB2 RB3 RB4 RB5 RB6 RB7 ]
-"1707
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1707: typedef union {
-[u S65 `S66 1 `S67 1 ]
-[n S65 . . . ]
-"1729
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1729: extern volatile TRISBbits_t TRISBbits __attribute__((address(0xF93)));
-[v _TRISBbits `VS65 ~T0 @X0 0 e@3987 ]
-"2141
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 2141: extern volatile unsigned char TRISD __attribute__((address(0xF95)));
-[v _TRISD `Vuc ~T0 @X0 0 e@3989 ]
-[v F205 `(v ~T0 @X0 1 tf1`ul ]
-"20 C:\Program Files\Microchip\xc8\v3.00\pic\include/builtins.h
-[v __delay `JF205 ~T0 @X0 0 e ]
-[p i __delay ]
-"6626 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6626:     struct {
-[s S271 :7 `uc 1 :1 `uc 1 ]
-[n S271 . . NOT_RBPU ]
-"6630
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6630:     struct {
-[s S272 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S272 . RBIP . TMR0IP . INTEDG2 INTEDG1 INTEDG0 nRBPU ]
-"6640
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6640:     struct {
-[s S273 :7 `uc 1 :1 `uc 1 ]
-[n S273 . . RBPU ]
-"6625
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6625: typedef union {
-[u S270 `S271 1 `S272 1 `S273 1 ]
-[n S270 . . . . ]
-"6645
-[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6645: extern volatile INTCON2bits_t INTCON2bits __attribute__((address(0xFF1)));
-[v _INTCON2bits `VS270 ~T0 @X0 0 e@4081 ]
+"1930 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1930:     struct {
+[s S72 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S72 . TRISC0 TRISC1 TRISC2 TRISC3 TRISC4 TRISC5 TRISC6 TRISC7 ]
+"1940
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1940:     struct {
+[s S73 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S73 . RC0 RC1 RC2 RC3 RC4 RC5 RC6 RC7 ]
+"1929
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1929: typedef union {
+[u S71 `S72 1 `S73 1 ]
+[n S71 . . . ]
+"1951
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1951: extern volatile TRISCbits_t TRISCbits __attribute__((address(0xF94)));
+[v _TRISCbits `VS71 ~T0 @X0 0 e@3988 ]
+"1205
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1205:     struct {
+[s S51 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S51 . LATC0 LATC1 LATC2 LATC3 LATC4 LATC5 LATC6 LATC7 ]
+"1215
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1215:     struct {
+[s S52 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S52 . LC0 LC1 LC2 LC3 LC4 LC5 LC6 LC7 ]
+"1204
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1204: typedef union {
+[u S50 `S51 1 `S52 1 ]
+[n S50 . . . ]
+"1226
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 1226: extern volatile LATCbits_t LATCbits __attribute__((address(0xF8B)));
+[v _LATCbits `VS50 ~T0 @X0 0 e@3979 ]
 "52 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h
 [; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 52: __asm("PORTA equ 0F80h");
 [; <" PORTA equ 0F80h ;# ">
@@ -545,187 +443,218 @@ Version 4.0 HI-TECH Software Intermediate Code
 "6999
 [; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h: 6999: __asm("TOSU equ 0FFFh");
 [; <" TOSU equ 0FFFh ;# ">
-"3 test.c
-[p x OSC  =  INTIO67     ]
-"4
-[p x WDT  =  OFF         ]
-"5
-[p x PBADEN  =  OFF      ]
-"6
-[p x LVP  =  OFF         ]
-"7
-[p x MCLRE  =  OFF       ]
-"21
-[; ;test.c: 21: volatile unsigned char cnt = 0;
-[v _cnt `Vuc ~T0 @X0 1 e ]
-[i _cnt
--> -> 0 `i `uc
+"20 tm1637.c
+[; ;tm1637.c: 20: static const unsigned char seg[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};
+[v _seg `Cuc ~T0 @X0 -> 10 `i s ]
+[i _seg
+:U ..
+-> -> 63 `i `uc
+-> -> 6 `i `uc
+-> -> 91 `i `uc
+-> -> 79 `i `uc
+-> -> 102 `i `uc
+-> -> 109 `i `uc
+-> -> 125 `i `uc
+-> -> 7 `i `uc
+-> -> 127 `i `uc
+-> -> 111 `i `uc
+..
 ]
 "22
-[; ;test.c: 22: volatile unsigned char lock = 10;
-[v _lock `Vuc ~T0 @X0 1 e ]
-[i _lock
--> -> 10 `i `uc
-]
-[v $root$_isr `(v ~T0 @X0 0 e ]
-"24
-[; ;test.c: 24: void __attribute__((picinterrupt(("")))) isr(void) {
-[v _isr `(v ~T41 @X0 1 ef ]
+[; ;tm1637.c: 22: static void tm_start(void) {
+[v _tm_start `(v ~T0 @X0 1 sf ]
 {
-[e :U _isr ]
+[e :U _tm_start ]
 [f ]
+"23
+[; ;tm1637.c: 23:     (TRISCbits.TRISC0 = 1);
+[e = . . _TRISCbits 0 0 -> -> 1 `i `uc ]
+"24
+[; ;tm1637.c: 24:     (TRISCbits.TRISC1 = 1);
+[e = . . _TRISCbits 0 1 -> -> 1 `i `uc ]
+"25
+[; ;tm1637.c: 25:     (TRISCbits.TRISC1 = 0);
+[e = . . _TRISCbits 0 1 -> -> 0 `i `uc ]
 "26
-[; ;test.c: 26:     if (INTCONbits.INT0IE && INTCONbits.INT0IF) {
-[e $ ! && != -> . . _INTCONbits 0 4 `i -> 0 `i != -> . . _INTCONbits 0 1 `i -> 0 `i 304  ]
-{
+[; ;tm1637.c: 26:     (TRISCbits.TRISC0 = 0);
+[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
 "27
-[; ;test.c: 27:         INTCONbits.INT0IF = 0;
-[e = . . _INTCONbits 0 1 -> -> 0 `i `uc ]
-"28
-[; ;test.c: 28:         if (lock == 0) {
-[e $ ! == -> _lock `i -> 0 `i 305  ]
-{
-"29
-[; ;test.c: 29:             cnt++;
-[e ++ _cnt -> -> 1 `i `Vuc ]
-"30
-[; ;test.c: 30:             LATD = cnt & 0x0F;
-[e = _LATD -> & -> _cnt `i -> 15 `i `uc ]
-"31
-[; ;test.c: 31:             lock = 10;
-[e = _lock -> -> 10 `i `uc ]
-"32
-[; ;test.c: 32:         }
-}
-[e :U 305 ]
-"33
-[; ;test.c: 33:     }
-}
-[e :U 304 ]
-"36
-[; ;test.c: 36:     if (INTCONbits.TMR0IE && INTCONbits.TMR0IF) {
-[e $ ! && != -> . . _INTCONbits 0 5 `i -> 0 `i != -> . . _INTCONbits 0 2 `i -> 0 `i 306  ]
-{
-"37
-[; ;test.c: 37:         TMR0H = (unsigned int)(65536UL - (500000 / 4 / 100)) >> 8;
-[e = _TMR0H -> >> -> - -> 65536 `ul -> / / -> 500000 `l -> -> 4 `i `l -> -> 100 `i `l `ul `ui -> 8 `i `uc ]
-"38
-[; ;test.c: 38:         TMR0L = (unsigned int)(65536UL - (500000 / 4 / 100)) & 0xFF;
-[e = _TMR0L -> & -> - -> 65536 `ul -> / / -> 500000 `l -> -> 4 `i `l -> -> 100 `i `l `ul `ui -> -> 255 `i `ui `uc ]
-"39
-[; ;test.c: 39:         INTCONbits.TMR0IF = 0;
-[e = . . _INTCONbits 0 2 -> -> 0 `i `uc ]
-"41
-[; ;test.c: 41:         if (lock) {
-[e $ ! != -> _lock `i -> 0 `i 307  ]
-{
-"42
-[; ;test.c: 42:             if (PORTBbits.RB0 == 0) lock = 10;
-[e $ ! == -> . . _PORTBbits 0 0 `i -> 0 `i 308  ]
-[e = _lock -> -> 10 `i `uc ]
-[e $U 309  ]
-"43
-[; ;test.c: 43:             else lock--;
-[e :U 308 ]
-[e -- _lock -> -> 1 `i `Vuc ]
-[e :U 309 ]
-"44
-[; ;test.c: 44:         }
-}
-[e :U 307 ]
-"45
-[; ;test.c: 45:     }
-}
-[e :U 306 ]
-"46
-[; ;test.c: 46: }
+[; ;tm1637.c: 27: }
 [e :UE 303 ]
 }
+"29
+[; ;tm1637.c: 29: static void tm_stop(void) {
+[v _tm_stop `(v ~T0 @X0 1 sf ]
+{
+[e :U _tm_stop ]
+[f ]
+"30
+[; ;tm1637.c: 30:     (TRISCbits.TRISC0 = 0);
+[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
+"31
+[; ;tm1637.c: 31:     (TRISCbits.TRISC1 = 0);
+[e = . . _TRISCbits 0 1 -> -> 0 `i `uc ]
+"32
+[; ;tm1637.c: 32:     (TRISCbits.TRISC0 = 1);
+[e = . . _TRISCbits 0 0 -> -> 1 `i `uc ]
+"33
+[; ;tm1637.c: 33:     (TRISCbits.TRISC1 = 1);
+[e = . . _TRISCbits 0 1 -> -> 1 `i `uc ]
+"34
+[; ;tm1637.c: 34: }
+[e :UE 304 ]
+}
+"36
+[; ;tm1637.c: 36: static void tm_write(unsigned char b) {
+[v _tm_write `(v ~T0 @X0 1 sf1`uc ]
+{
+[e :U _tm_write ]
+[v _b `uc ~T0 @X0 1 r1 ]
+[f ]
+"37
+[; ;tm1637.c: 37:     unsigned char i;
+[v _i `uc ~T0 @X0 1 a ]
+"38
+[; ;tm1637.c: 38:     for (i = 0; i < 8; i++) {
+{
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 8 `i 306  ]
+[e $U 307  ]
+[e :U 306 ]
+{
+"39
+[; ;tm1637.c: 39:         (TRISCbits.TRISC0 = 0);
+[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
+"40
+[; ;tm1637.c: 40:         if (b & 0x01) (TRISCbits.TRISC1 = 1);
+[e $ ! != & -> _b `i -> 1 `i -> 0 `i 309  ]
+[e = . . _TRISCbits 0 1 -> -> 1 `i `uc ]
+[e $U 310  ]
+"41
+[; ;tm1637.c: 41:         else (TRISCbits.TRISC1 = 0);
+[e :U 309 ]
+[e = . . _TRISCbits 0 1 -> -> 0 `i `uc ]
+[e :U 310 ]
+"42
+[; ;tm1637.c: 42:         (TRISCbits.TRISC0 = 1);
+[e = . . _TRISCbits 0 0 -> -> 1 `i `uc ]
+"43
+[; ;tm1637.c: 43:         b >>= 1;
+[e =>> _b -> -> 1 `i `uc ]
+"44
+[; ;tm1637.c: 44:     }
+}
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 8 `i 306  ]
+[e :U 307 ]
+}
+"45
+[; ;tm1637.c: 45:     (TRISCbits.TRISC0 = 0);
+[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
+"46
+[; ;tm1637.c: 46:     (TRISCbits.TRISC1 = 1);
+[e = . . _TRISCbits 0 1 -> -> 1 `i `uc ]
+"47
+[; ;tm1637.c: 47:     (TRISCbits.TRISC0 = 1);
+[e = . . _TRISCbits 0 0 -> -> 1 `i `uc ]
 "48
-[; ;test.c: 48: void timer0_init(void) {
-[v _timer0_init `(v ~T0 @X0 1 ef ]
-{
-[e :U _timer0_init ]
-[f ]
+[; ;tm1637.c: 48:     (TRISCbits.TRISC0 = 0);
+[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
 "49
-[; ;test.c: 49:     T0CONbits.T08BIT = 0;
-[e = . . _T0CONbits 0 4 -> -> 0 `i `uc ]
-"50
-[; ;test.c: 50:     T0CONbits.T0CS = 0;
-[e = . . _T0CONbits 0 3 -> -> 0 `i `uc ]
+[; ;tm1637.c: 49: }
+[e :UE 305 ]
+}
 "51
-[; ;test.c: 51:     T0CONbits.PSA = 1;
-[e = . . _T0CONbits 0 1 -> -> 1 `i `uc ]
-"52
-[; ;test.c: 52:     TMR0H = (unsigned int)(65536UL - (500000 / 4 / 100)) >> 8;
-[e = _TMR0H -> >> -> - -> 65536 `ul -> / / -> 500000 `l -> -> 4 `i `l -> -> 100 `i `l `ul `ui -> 8 `i `uc ]
-"53
-[; ;test.c: 53:     TMR0L = (unsigned int)(65536UL - (500000 / 4 / 100)) & 0xFF;
-[e = _TMR0L -> & -> - -> 65536 `ul -> / / -> 500000 `l -> -> 4 `i `l -> -> 100 `i `l `ul `ui -> -> 255 `i `ui `uc ]
-"54
-[; ;test.c: 54:     INTCONbits.TMR0IF = 0;
-[e = . . _INTCONbits 0 2 -> -> 0 `i `uc ]
-"55
-[; ;test.c: 55:     INTCONbits.TMR0IE = 1;
-[e = . . _INTCONbits 0 5 -> -> 1 `i `uc ]
-"56
-[; ;test.c: 56:     T0CONbits.TMR0ON = 1;
-[e = . . _T0CONbits 0 5 -> -> 1 `i `uc ]
-"57
-[; ;test.c: 57: }
-[e :UE 310 ]
-}
-[v $root$_main `(v ~T0 @X0 0 e ]
-"59
-[; ;test.c: 59: void main(void) {
-[v _main `(v ~T0 @X0 1 ef ]
+[; ;tm1637.c: 51: void tm1637_init(void) {
+[v _tm1637_init `(v ~T0 @X0 1 ef ]
 {
-[e :U _main ]
+[e :U _tm1637_init ]
 [f ]
-"60
-[; ;test.c: 60:     OSCCONbits.IRCF = 0b011;
-[e = . . _OSCCONbits 0 3 -> -> 3 `i `uc ]
-"61
-[; ;test.c: 61:     ADCON1 = 0x0F;
-[e = _ADCON1 -> -> 15 `i `uc ]
-"63
-[; ;test.c: 63:     TRISBbits.TRISB0 = 1;
-[e = . . _TRISBbits 0 0 -> -> 1 `i `uc ]
-"64
-[; ;test.c: 64:     TRISD = 0xF0;
-[e = _TRISD -> -> 240 `i `uc ]
-"65
-[; ;test.c: 65:     LATD = 0x00;
-[e = _LATD -> -> 0 `i `uc ]
-"67
-[; ;test.c: 67:     _delay((unsigned long)((200)*(500000/4000.0)));
-[e ( __delay (1 -> * -> -> 200 `i `d / -> -> 500000 `l `d .4000.0 `ul ]
-"69
-[; ;test.c: 69:     timer0_init();
-[e ( _timer0_init ..  ]
-"71
-[; ;test.c: 71:     INTCON2bits.INTEDG0 = 0;
-[e = . . _INTCON2bits 1 6 -> -> 0 `i `uc ]
-"72
-[; ;test.c: 72:     INTCONbits.INT0IF = 0;
-[e = . . _INTCONbits 0 1 -> -> 0 `i `uc ]
-"73
-[; ;test.c: 73:     INTCONbits.INT0IE = 1;
-[e = . . _INTCONbits 0 4 -> -> 1 `i `uc ]
-"75
-[; ;test.c: 75:     INTCONbits.GIE = 1;
-[e = . . _INTCONbits 1 7 -> -> 1 `i `uc ]
-"77
-[; ;test.c: 77:     while (1) {
-[e :U 313 ]
-{
-"79
-[; ;test.c: 79:     }
-}
-[e :U 312 ]
-[e $U 313  ]
-[e :U 314 ]
-"80
-[; ;test.c: 80: }
+"52
+[; ;tm1637.c: 52:     LATCbits.LATC0 = 0;
+[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
+"53
+[; ;tm1637.c: 53:     LATCbits.LATC1 = 0;
+[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
+"54
+[; ;tm1637.c: 54:     (TRISCbits.TRISC0 = 1);
+[e = . . _TRISCbits 0 0 -> -> 1 `i `uc ]
+"55
+[; ;tm1637.c: 55:     (TRISCbits.TRISC1 = 1);
+[e = . . _TRISCbits 0 1 -> -> 1 `i `uc ]
+"56
+[; ;tm1637.c: 56: }
 [e :UE 311 ]
+}
+"58
+[; ;tm1637.c: 58: void tm1637_show_number(unsigned int n) {
+[v _tm1637_show_number `(v ~T0 @X0 1 ef1`ui ]
+{
+[e :U _tm1637_show_number ]
+[v _n `ui ~T0 @X0 1 r1 ]
+[f ]
+"59
+[; ;tm1637.c: 59:     unsigned char d[4];
+[v _d `uc ~T0 @X0 -> 4 `i a ]
+"60
+[; ;tm1637.c: 60:     signed char i;
+[v _i `c ~T0 @X0 1 a ]
+"62
+[; ;tm1637.c: 62:     if (n > 9999) n = 9999;
+[e $ ! > _n -> -> 9999 `i `ui 313  ]
+[e = _n -> -> 9999 `i `ui ]
+[e :U 313 ]
+"63
+[; ;tm1637.c: 63:     for (i = 3; i >= 0; i--) {
+{
+[e = _i -> -> 3 `i `c ]
+[e $ >= -> _i `i -> 0 `i 314  ]
+[e $U 315  ]
+[e :U 314 ]
+{
+"64
+[; ;tm1637.c: 64:         d[i] = (n != 0 || i == 3) ? seg[n % 10] : 0x00;
+[e = *U + &U _d * -> -> _i `uc `ux -> -> # *U &U _d `ui `ux -> ? || != _n -> -> 0 `i `ui == -> _i `i -> 3 `i : -> *U + &U _seg * -> % _n -> -> 10 `i `ui `ux -> -> # *U &U _seg `ui `ux `i -> 0 `i `uc ]
+"65
+[; ;tm1637.c: 65:         n /= 10;
+[e =/ _n -> -> 10 `i `ui ]
+"66
+[; ;tm1637.c: 66:     }
+}
+[e -- _i -> -> 1 `i `c ]
+[e $ >= -> _i `i -> 0 `i 314  ]
+[e :U 315 ]
+}
+"68
+[; ;tm1637.c: 68:     tm_start(); tm_write(0x40); tm_stop();
+[e ( _tm_start ..  ]
+[e ( _tm_write (1 -> -> 64 `i `uc ]
+[e ( _tm_stop ..  ]
+"69
+[; ;tm1637.c: 69:     tm_start(); tm_write(0xC0);
+[e ( _tm_start ..  ]
+[e ( _tm_write (1 -> -> 192 `i `uc ]
+"70
+[; ;tm1637.c: 70:     for (i = 0; i < 4; i++) tm_write(d[i]);
+{
+[e = _i -> -> 0 `i `c ]
+[e $ < -> _i `i -> 4 `i 317  ]
+[e $U 318  ]
+[e :U 317 ]
+[e ( _tm_write (1 *U + &U _d * -> -> _i `uc `ux -> -> # *U &U _d `ui `ux ]
+[e ++ _i -> -> 1 `i `c ]
+[e $ < -> _i `i -> 4 `i 317  ]
+[e :U 318 ]
+}
+"71
+[; ;tm1637.c: 71:     tm_stop();
+[e ( _tm_stop ..  ]
+"72
+[; ;tm1637.c: 72:     tm_start(); tm_write(0x88 | 4); tm_stop();
+[e ( _tm_start ..  ]
+[e ( _tm_write (1 -> | -> 136 `i -> 4 `i `uc ]
+[e ( _tm_stop ..  ]
+"73
+[; ;tm1637.c: 73: }
+[e :UE 312 ]
 }

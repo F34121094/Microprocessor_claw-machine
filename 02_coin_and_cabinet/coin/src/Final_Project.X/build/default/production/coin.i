@@ -1,4 +1,4 @@
-# 1 "test.c"
+# 1 "coin.c"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
 # 285 "<built-in>" 3
@@ -6,7 +6,7 @@
 # 1 "<built-in>" 2
 # 1 "C:\\Program Files\\Microchip\\xc8\\v3.00\\pic\\include/language_support.h" 1 3
 # 2 "<built-in>" 2
-# 1 "test.c" 2
+# 1 "coin.c" 2
 # 1 "C:\\Program Files\\Microchip\\xc8\\v3.00\\pic\\include/xc.h" 1 3
 # 18 "C:\\Program Files\\Microchip\\xc8\\v3.00\\pic\\include/xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -4786,71 +4786,103 @@ __attribute__((__unsupported__("The " "Write_b_eep" " routine is no longer suppo
 unsigned char __t1rd16on(void);
 unsigned char __t3rd16on(void);
 # 34 "C:\\Program Files\\Microchip\\xc8\\v3.00\\pic\\include/xc.h" 2 3
-# 2 "test.c" 2
-
-#pragma config OSC = INTIO67
-#pragma config WDT = OFF
-#pragma config PBADEN = OFF
-#pragma config LVP = OFF
-#pragma config MCLRE = OFF
-# 21 "test.c"
-volatile unsigned char cnt = 0;
-volatile unsigned char lock = 10;
-
-void __attribute__((picinterrupt(("")))) isr(void) {
-
-    if (INTCONbits.INT0IE && INTCONbits.INT0IF) {
-        INTCONbits.INT0IF = 0;
-        if (lock == 0) {
-            cnt++;
-            LATD = cnt & 0x0F;
-            lock = 10;
-        }
-    }
+# 2 "coin.c" 2
+# 1 "./coin.h" 1
 
 
-    if (INTCONbits.TMR0IE && INTCONbits.TMR0IF) {
-        TMR0H = (unsigned int)(65536UL - (500000 / 4 / 100)) >> 8;
-        TMR0L = (unsigned int)(65536UL - (500000 / 4 / 100)) & 0xFF;
-        INTCONbits.TMR0IF = 0;
 
-        if (lock) {
-            if (PORTBbits.RB0 == 0) lock = 10;
-            else lock--;
-        }
-    }
-}
 
-void timer0_init(void) {
-    T0CONbits.T08BIT = 0;
-    T0CONbits.T0CS = 0;
-    T0CONbits.PSA = 1;
-    TMR0H = (unsigned int)(65536UL - (500000 / 4 / 100)) >> 8;
-    TMR0L = (unsigned int)(65536UL - (500000 / 4 / 100)) & 0xFF;
-    INTCONbits.TMR0IF = 0;
-    INTCONbits.TMR0IE = 1;
-    T0CONbits.TMR0ON = 1;
-}
 
-void main(void) {
-    OSCCONbits.IRCF = 0b011;
-    ADCON1 = 0x0F;
+void coin_init(void);
+void coin_isr(void);
+void coin_tick(void);
+void coin_task(void);
+
+unsigned int coin_get_credit(void);
+unsigned char coin_get_count(unsigned char i);
+unsigned char coin_spend(unsigned int price);
+# 3 "coin.c" 2
+
+
+
+
+static const unsigned char value[4] = {1, 5, 10, 50};
+
+static volatile unsigned char hit[4];
+static volatile unsigned char lock[4] =
+    {10, 10, 10, 10};
+static unsigned char done[4];
+static unsigned int credit = 0;
+# 26 "coin.c"
+void coin_init(void) {
+    volatile unsigned char dummy;
 
     TRISBbits.TRISB0 = 1;
-    TRISD = 0xF0;
-    LATD = 0x00;
-
-    _delay((unsigned long)((200)*(500000/4000.0)));
-
-    timer0_init();
+    TRISBbits.TRISB1 = 1;
+    TRISBbits.TRISB2 = 1;
+    TRISBbits.TRISB4 = 1;
+    INTCON2bits.RBPU = 0;
 
     INTCON2bits.INTEDG0 = 0;
+    INTCON2bits.INTEDG1 = 0;
+    INTCON2bits.INTEDG2 = 0;
+
     INTCONbits.INT0IF = 0;
+    INTCON3bits.INT1IF = 0;
+    INTCON3bits.INT2IF = 0;
+    dummy = PORTB;
+    (void)dummy;
+    INTCONbits.RBIF = 0;
+
     INTCONbits.INT0IE = 1;
+    INTCON3bits.INT1IE = 1;
+    INTCON3bits.INT2IE = 1;
+    INTCONbits.RBIE = 1;
+}
 
-    INTCONbits.GIE = 1;
-
-    while (1) {
-
+void coin_isr(void) {
+    if (INTCONbits.INT0IE && INTCONbits.INT0IF) {
+        INTCONbits.INT0IF = 0;
+        do { if (lock[0] == 0) { hit[0]++; lock[0] = 10; } } while (0);
     }
+    if (INTCON3bits.INT1IE && INTCON3bits.INT1IF) {
+        INTCON3bits.INT1IF = 0;
+        do { if (lock[1] == 0) { hit[1]++; lock[1] = 10; } } while (0);
+    }
+    if (INTCON3bits.INT2IE && INTCON3bits.INT2IF) {
+        INTCON3bits.INT2IF = 0;
+        do { if (lock[2] == 0) { hit[2]++; lock[2] = 10; } } while (0);
+    }
+    if (INTCONbits.RBIE && INTCONbits.RBIF) {
+        unsigned char b = PORTB;
+        INTCONbits.RBIF = 0;
+        if ((b & 0x10) == 0) do { if (lock[3] == 0) { hit[3]++; lock[3] = 10; } } while (0);
+    }
+}
+
+void coin_tick(void) {
+    do { if (lock[0]) { if ((PORTBbits.RB0) == 0) lock[0] = 10; else lock[0]--; } } while (0);
+    do { if (lock[1]) { if ((PORTBbits.RB1) == 0) lock[1] = 10; else lock[1]--; } } while (0);
+    do { if (lock[2]) { if ((PORTBbits.RB2) == 0) lock[2] = 10; else lock[2]--; } } while (0);
+    do { if (lock[3]) { if ((PORTBbits.RB4) == 0) lock[3] = 10; else lock[3]--; } } while (0);
+}
+
+void coin_task(void) {
+    unsigned char i;
+    for (i = 0; i < 4; i++) {
+        while (done[i] != hit[i]) {
+            done[i]++;
+            credit += value[i];
+        }
+    }
+}
+
+unsigned int coin_get_credit(void) { return credit; }
+
+unsigned char coin_get_count(unsigned char i) { return done[i]; }
+
+unsigned char coin_spend(unsigned int price) {
+    if (credit < price) return 0;
+    credit -= price;
+    return 1;
 }
