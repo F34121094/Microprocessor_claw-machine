@@ -1,0 +1,64 @@
+static const Note_t TEMMIESHOP_SONG_BGM[] = {
+    // --- m.1 (8va) ---
+    { REST, BEAT_8 }, { DB6, BEAT_8 }, { REST, BEAT_16 }, { BB5, BEAT_8 },
+    { REST, BEAT_16 }, { GB5, BEAT_8 }, { AB5, BEAT_16 }, { GB5, BEAT_8 }, { DB5, BEAT_16 }, { EB5, BEAT_16 }, { F5, BEAT_16 },
+
+    // --- m.2 (8va) ---
+    { REST, BEAT_8 }, { EB5,  BEAT_8 }, { REST, BEAT_16 }, { GB5, BEAT_8 },
+    { REST, BEAT_16 }, { F5,  BEAT_8 }, { GB5, BEAT_16 }, { AB5, BEAT_8 }, { REST, BEAT_16 },{ REST, BEAT_8 },
+
+    // --- m.3 (8va) ---
+    { REST, BEAT_8 }, { DB6, BEAT_8 }, { REST, BEAT_16 }, { BB5, BEAT_8 },
+    { REST, BEAT_16 }, { GB5, BEAT_8 }, { AB5, BEAT_16 }, { GB5, BEAT_8 }, { DB5, BEAT_16 }, { EB5, BEAT_16 }, { F5, BEAT_16 },
+
+    // --- m.4 (8va) ---
+    { CB6, BEAT_16 }, { BB5, BEAT_16 }, { AB5, BEAT_16 },{ REST, BEAT_16 },
+    { AB5, BEAT_8 }, { GB5, BEAT_16 }, { F5, BEAT_16 },{ REST, BEAT_16 },
+    { E5,  BEAT_8 }, { GB5, BEAT_8 },  { GB5, BEAT_8 },  { REST, BEAT_8 },
+
+    // --- m.5 ~ m.8 (原八度，第 1 次) ---
+    // m.5
+    { REST, BEAT_8 }, { EB6, BEAT_8 }, { REST, BEAT_16 }, { EB6, BEAT_8 },
+    { REST, BEAT_16 }, { EB6, BEAT_8 }, { GB6, BEAT_16 }, { F6, BEAT_8 }, { EB6, BEAT_16 }, { DB6, BEAT_16 }, { EB6, BEAT_16 },
+    // m.6
+    { REST, BEAT_8 }, { BB5, BEAT_8 }, { REST, BEAT_16 }, { BB5, BEAT_8 },
+    { REST, BEAT_16 }, { AB5, BEAT_8 }, { BB5, BEAT_16 },  { CB6, BEAT_8 },{ BB5, BEAT_16 }, { AB5, BEAT_8 },
+    // m.7
+    { REST, BEAT_8 }, { EB6, BEAT_8 }, { REST, BEAT_16 }, { EB6, BEAT_8 },
+    { REST, BEAT_16 }, { EB6, BEAT_8 }, { GB6, BEAT_16 }, { F6, BEAT_8 }, { EB6, BEAT_16 }, { DB6, BEAT_16 },{ EB6, BEAT_16 },
+    // m.8
+    { REST, BEAT_8 }, { F6,  BEAT_8 }, { REST, BEAT_16 }, { DB6, BEAT_8 },
+    { REST, BEAT_16 }, { F6,  BEAT_8 }, { AB7, BEAT_16 },  { GB6, BEAT_8 }, { REST, BEAT_16 }, { F6,  BEAT_8 }, 
+
+    // --- m.5 ~ m.8 (原八度，第 2 次反覆 |: ... :|) ---
+    { REST, BEAT_8 }, { EB6, BEAT_8 }, { REST, BEAT_16 }, { EB6, BEAT_8 },
+    { REST, BEAT_16 }, { EB6, BEAT_8 }, { GB6, BEAT_16 }, { F6, BEAT_8 }, { EB6, BEAT_16 }, { DB6, BEAT_16 }, { EB6, BEAT_16 },
+    // m.6
+    { REST, BEAT_8 }, { BB5, BEAT_8 }, { REST, BEAT_16 }, { BB5, BEAT_8 },
+    { REST, BEAT_16 }, { AB5, BEAT_8 }, { BB5, BEAT_16 },  { CB6, BEAT_8 },{ BB5, BEAT_16 }, { AB5, BEAT_8 },
+    // m.7
+    { REST, BEAT_8 }, { EB6, BEAT_8 }, { REST, BEAT_16 }, { EB6, BEAT_8 },
+    { REST, BEAT_16 }, { EB6, BEAT_8 }, { GB6, BEAT_16 }, { F6, BEAT_8 }, { EB6, BEAT_16 }, { DB6, BEAT_16 },{ EB6, BEAT_16 },
+    // m.8
+    { REST, BEAT_8 }, { F6,  BEAT_8 }, { REST, BEAT_16 }, { DB6, BEAT_8 },
+    { REST, BEAT_16 }, { F6,  BEAT_8 }, { AB7, BEAT_16 },  { GB6, BEAT_8 }, { REST, BEAT_16 }, { F6,  BEAT_8 }, 
+
+    // --- m.9 (8va，dim.) ---
+    { REST, BEAT_8 }, { DB6, BEAT_8 }, { REST, BEAT_16 }, { BB5, BEAT_8 },
+    { REST, BEAT_16 }, { GB5, BEAT_8 }, { AB5, BEAT_16 }, { GB5, BEAT_8 }, { DB5, BEAT_16 }, { EB5, BEAT_16 },{ GB5, BEAT_16 },
+
+    // --- m.10 (8va) ---
+    { REST, BEAT_8 }, { EB5,  BEAT_8 }, { REST, BEAT_16 }, { GB5, BEAT_8 },
+    { REST, BEAT_16 }, { F5,  BEAT_8 }, { GB5, BEAT_16 }, { AB5, BEAT_8 }, { REST, BEAT_16 },{ REST, BEAT_8 },
+
+    // --- m.11 (8va) ---
+    { REST, BEAT_8 }, { DB6, BEAT_8 }, { REST, BEAT_16 }, { BB5, BEAT_8 },
+    { REST, BEAT_16 }, { GB5, BEAT_8 }, { AB5, BEAT_16 }, { GB5, BEAT_8 }, { DB5, BEAT_16 }, { EB5, BEAT_16 },{ GB5, BEAT_16 },
+
+    // --- m.12 (8va，結束) ---
+    { CB6, BEAT_16 }, { BB5, BEAT_16 }, { AB5, BEAT_16 }, { REST, BEAT_16 },
+    { AB5, BEAT_8 }, { GB5, BEAT_16 }, { F5, BEAT_16 }, { REST, BEAT_16 },
+    { EB5,  BEAT_8 }, { GB5, BEAT_8 },  { GB5, BEAT_8 },  { REST, BEAT_8 },
+
+    SONG_END
+};
