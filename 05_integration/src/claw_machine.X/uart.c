@@ -17,7 +17,7 @@ void uart_init(void) {
     TXSTAbits.BRGH = 1;
     BAUDCONbits.BRG16 = 1;
     SPBRGH = 0;
-    SPBRG  = 103;              // 4 MHz / (4 x 9600) - 1 = 103.2
+    SPBRG  = 207;              // 8 MHz / (4 x 9600) - 1 = 207.3
     RCSTAbits.SPEN = 1;
     TXSTAbits.TXEN = 1;
     RCSTAbits.CREN = 1;

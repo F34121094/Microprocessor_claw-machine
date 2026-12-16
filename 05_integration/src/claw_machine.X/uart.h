@@ -6,7 +6,7 @@
  * 送字元只是放進緩衝區，不會卡住主迴圈，步進馬達轉動時更新畫面也不會頓
  * （緩衝區滿了才會等，只有一次畫整個畫面時才會發生，那時馬達是停的）
  */
-void uart_init(void);                   // 9600 bps @ 4 MHz，GIE/PEIE 由 main 開
+void uart_init(void);                   // 9600 bps @ 8 MHz，GIE/PEIE 由 main 開
 void uart_isr(void);                    // 在唯一的 ISR 裡呼叫
 
 int  uart_get(void);                    // 沒資料回傳 -1

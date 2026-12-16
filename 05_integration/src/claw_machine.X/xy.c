@@ -1,6 +1,7 @@
 #include <xc.h>
 #include "board.h"
 #include "xy.h"
+#include "settings.h"      // cfg_step_ms：最快每步間隔（預設 XY_STEP_MS）
 
 /*
  * XY 平台：由 01_xy_platform/xy_plateform.X/test.c 搬過來
@@ -8,14 +9,23 @@
  *   - 主迴圈拆成 xy_update()，一次走一步，讓 main 可以同時處理投幣與倒數
  *   - 回原點 (h) 也改成一次走一步，倒數時間到可以馬上停
  *   - 不再自己印 UART，畫面交給 ui.c
+ *
+ * 座標：原點 (0,0) = 出口洞口上方（左前）；X 往右 +、Y 往裡面 +
+ * 待機位置 (PARK_X, PARK_Y) = 最裡面靠左，開機時假設平台就停在這裡
+ * 一局流程：待機位置出發 → 夾取 → xy_home() 到洞口丟球 → xy_park() 回待機位置
  */
 
 /* ===== 速度參數 ===== */
-#define STEP_MS     3      // 最快每步間隔（ms）
 #define START_MS    10     // 起步間隔
 #define RAMP_EVERY  4      // 每走幾步間隔減 1 ms
 #define HOLD_FIRST  600    // 第一次按下後持續走多久（ms），蓋過鍵盤連發前的空檔
 #define HOLD_REPEAT 150    // 連發期間每收到一次按鍵延長多久（ms）
+
+/* ===== 待機位置（從洞口量過去的步數，實測後填） =====
+ * 量法：把平台推到洞口上方 → 開一局按 Z 設原點 → 開到最裡面靠左 → 看畫面上的 POS
+ */
+#define PARK_X      0      // 洞口往右幾步（洞口就在最左邊的話填 0）
+#define PARK_Y      -7873      // 洞口往裡面幾步  ← 量完填這裡
 
 /* ===== 方向定義 ===== */
 #define Y_UP     (+1)
@@ -33,7 +43,8 @@ static unsigned int xhold = 0, yhold = 0;
 static unsigned char cur_ms = START_MS, ramp_cnt = 0;
 static unsigned char was_moving = 0;
 
-static unsigned char homing = 0;        // 1 = 正在回原點
+static unsigned char homing = 0;        // 1 = 正在走向目標點（洞口或待機位置）
+static int tx = 0, ty = 0;              // 目標點
 static unsigned char home_ms = START_MS, home_cnt = 0;
 
 /* ===== 馬達 ===== */
@@ -89,10 +100,7 @@ void xy_key(unsigned char c) {
         case 'd': case 'D': press_x(X_RIGHT); break;
         case 'a': case 'A': press_x(X_LEFT);  break;
         case ' ': stop_all(); break;
-        case 'h': case 'H':
-            stop_all();
-            homing = 1; home_ms = START_MS; home_cnt = 0;
-            break;
+        case 'h': case 'H': xy_home(); break;
         case 'z': case 'Z': x_pos = y_pos = 0; break;
     }
 }
@@ -101,6 +109,7 @@ void xy_key(unsigned char c) {
 void xy_init(void) {
     TRISA = 0xF0; LATA = 0;
     TRISD = 0x00; LATD = 0;
+    x_pos = PARK_X; y_pos = PARK_Y;     // 開機時平台停在待機位置
 }
 
 void xy_stop(void) {
@@ -111,6 +120,20 @@ void xy_stop(void) {
     cur_ms = START_MS; ramp_cnt = 0;
 }
 
+static void go_to(int x, int y) {
+    stop_all();
+    tx = x; ty = y;
+    homing = 1; home_ms = START_MS; home_cnt = 0;
+}
+
+void xy_home(void) { go_to(0, 0); }
+void xy_park(void) { go_to(PARK_X, PARK_Y); }
+
+int xy_x(void) { return x_pos; }
+int xy_y(void) { return y_pos; }
+
+unsigned char xy_is_homing(void) { return homing; }
+
 unsigned char xy_dir(void) {
     unsigned char d = DIR_IDLE;
     if (homing) return DIR_HOME;
@@ -120,15 +143,15 @@ unsigned char xy_dir(void) {
 }
 
 void xy_update(void) {
-    /* 回原點：X、Y 同時往 (0,0) 走，一樣有加速 */
+    /* 走向目標點：X、Y 同時走，一樣有加速 */
     if (homing) {
-        if (x_pos == 0 && y_pos == 0) { homing = 0; motors_off(); return; }
-        if (x_pos > 0)      { x_step(X_LEFT);  x_pos--; }
-        else if (x_pos < 0) { x_step(X_RIGHT); x_pos++; }
-        if (y_pos > 0)      { y_step(Y_DOWN);  y_pos--; }
-        else if (y_pos < 0) { y_step(Y_UP);    y_pos++; }
+        if (x_pos == tx && y_pos == ty) { homing = 0; motors_off(); return; }
+        if (x_pos > tx)      { x_step(X_LEFT);  x_pos--; }
+        else if (x_pos < tx) { x_step(X_RIGHT); x_pos++; }
+        if (y_pos > ty)      { y_step(Y_DOWN);  y_pos--; }
+        else if (y_pos < ty) { y_step(Y_UP);    y_pos++; }
         wait_ms(home_ms);
-        if (++home_cnt >= RAMP_EVERY) { home_cnt = 0; if (home_ms > STEP_MS) home_ms--; }
+        if (++home_cnt >= RAMP_EVERY) { home_cnt = 0; if (home_ms > cfg_step_ms) home_ms--; }
         return;
     }
 
@@ -142,7 +165,7 @@ void xy_update(void) {
         yhold = dec_hold(yhold, cur_ms);
         if (!xhold) { xdir = 0; x_off(); }
         if (!yhold) { ydir = 0; y_off(); }
-        if (++ramp_cnt >= RAMP_EVERY) { ramp_cnt = 0; if (cur_ms > STEP_MS) cur_ms--; }
+        if (++ramp_cnt >= RAMP_EVERY) { ramp_cnt = 0; if (cur_ms > cfg_step_ms) cur_ms--; }
         was_moving = 1;
     } else {
         if (was_moving) { motors_off(); was_moving = 0; }

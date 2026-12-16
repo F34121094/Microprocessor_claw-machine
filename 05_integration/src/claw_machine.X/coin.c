@@ -90,6 +90,8 @@ unsigned int coin_get_credit(void) { return credit; }
 
 unsigned char coin_get_count(unsigned char i) { return done[i]; }
 
+void coin_set_credit(unsigned int v) { credit = v; }
+
 unsigned char coin_spend(unsigned int price) {
     if (credit < price) return 0;
     credit -= price;
