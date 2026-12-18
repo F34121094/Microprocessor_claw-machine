@@ -8,6 +8,18 @@
 
 外框 45 × 45 × 50 cm，上方是洞洞鐵 XY 平台。可以旋轉、移動爪子的互動版 3D 模型在 [`docs/3d_model.html`](docs/3d_model.html)，下載後用瀏覽器開啟。
 
+## 終端機畫面
+
+用 PuTTY 連 UART（9600 8N1）看到的畫面：
+
+| 投幣大廳 | 聖誕節模式 |
+| :---: | :---: |
+| ![投幣大廳](docs/images/uart_lobby.png) | ![聖誕節模式大廳](docs/images/uart_xmas.png) |
+| 各面額枚數與總額，錢夠時提示按 `P` 開始 | 下雪動畫與聖誕樹，錢不夠時提示還差多少 |
+| **管理者登入** | **管理者頁面** |
+| ![管理者登入](docs/images/uart_admin_login.png) | ![管理者頁面](docs/images/uart_admin_menu.png) |
+| 大廳輸入 `admin` + Enter，密碼顯示成 `*` | 調整價錢、時間、速度等設定，選到的項目反白 |
+
 ## 功能總覽
 
 | 功能 | 說明 |
