@@ -21,9 +21,9 @@
  *  |     NT$50    x   0                       |  |   DIRECTION :  ^> UP-RIGHT               |
  *  |     ---------------------                |  |                                          |
  *  |     TOTAL   NT$  12                      |  +==========================================+
- *  |                                          |     W A S D / arrow keys : move
+ *  |                                          |     W A S D / arrow keys : move   Q E Z C : diagonal
  *  +==========================================+     G / ENTER : grab !
- *                                                   SPACE : stop   H : home   Z : set origin
+ *                                                   SPACE : stop   H : home   O : set origin
  *          >> [ press "P" to start! ] <<
  *               ready! 1 play(s) left
  */
@@ -303,11 +303,11 @@ void ui_game_draw(void) {
     box_row(G_POS, "   POS (X,Y) :");
     box_border(10);
     ansi_goto(11, 1);
-    uart_puts("     W A S D / arrow keys : move");
+    uart_puts("     W A S D / arrow keys : move   Q E Z C : diagonal");
     ansi_goto(12, 1);
     uart_puts("     G / ENTER : grab !");
     ansi_goto(13, 1);
-    uart_puts("     SPACE : stop   H : home   Z : set origin");
+    uart_puts("     SPACE : stop   H : home   O : set origin");
     ansi_goto(14, 1);
     uart_puts("     M : music on/off");
 }
