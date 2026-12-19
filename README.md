@@ -60,7 +60,7 @@
 | [`04_z_axis/`](04_z_axis/) | Z 軸升降與爪子的單獨測試程式 |
 | [`05_integration/`](05_integration/) | **最終整合版程式**（Demo 用這份） |
 | [`06_buzzer/`](06_buzzer/) | 蜂鳴器音樂播放的單獨測試程式與樂譜範本 |
-| [`docs/`](docs/) | 3D 模型等共用資料 |
+| [`docs/`](docs/) | 期末報告、提案、3D 模型與截圖 |
 
 01~04、06 是各部分先單獨做的測試版本，05 把它們搬進同一顆 PIC。各資料夾 README 有寫整合時改了什麼。
 
@@ -70,15 +70,7 @@
 - 燒錄器：（待填）
 - 終端機：PuTTY 或 Tera Term（9600 8N1，需支援 ANSI 控制碼）
 
-## 書面報告提醒
+## 書面報告
 
-期末書面報告需要以下內容，大家記錄時可以參考，最後統整用：
-
-- 系統功能與原理說明
-- 系統使用環境及對象
-- 架構圖、流程圖、電路圖
-- 開發工具、材料及技術
-- 周邊接口、Library、API 說明
-- 組員分工
-- 遇到的困難及如何解決
-- 用到的單元（Interrupt、Timer、PWM、UART、ADC、SPI，至少 2~3 項要詳述設定與計算）
+- 期末報告：[`docs/final_report.pdf`](docs/final_report.pdf)
+- 期初提案：[`docs/proposal.pdf`](docs/proposal.pdf)
