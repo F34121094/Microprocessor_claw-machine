@@ -24,7 +24,7 @@ CLEAN_SUBPROJECTS=${CLEAN_SUBPROJECTS_${SUBPROJECTS}}
 
 
 # Project Name
-PROJECTNAME=xy_plateform.X
+PROJECTNAME=xy_platform.X
 
 # Active Configuration
 DEFAULTCONF=default

@@ -8,7 +8,7 @@
 
 用電腦終端機的 WASD / 方向鍵控制 XY 平台移動，並記錄目前位置，可以一鍵回到原點。
 
-程式在 [`xy_plateform.X/test.c`](xy_plateform.X/test.c)（MPLAB X 專案，XC8 編譯，內部振盪器 4 MHz）。
+程式在 [`xy_platform.X/test.c`](xy_platform.X/test.c)（MPLAB X 專案，XC8 編譯，內部振盪器 4 MHz）。
 
 1. **馬達驅動**：每顆步進馬達接一塊 ULN2003 驅動板，用全步雙相激磁（`0011 → 0110 → 1100 → 1001`）。
 2. **Y 軸兩顆馬達**：Y 方向左右各一顆，裝的方向相反，所以 B 馬達用反向的相序表 `seqR`，兩顆一起送就會同方向前進。

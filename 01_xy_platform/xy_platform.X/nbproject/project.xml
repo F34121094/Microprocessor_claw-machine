@@ -3,7 +3,7 @@
     <type>com.microchip.mplab.nbide.embedded.makeproject</type>
     <configuration>
         <data xmlns="http://www.netbeans.org/ns/make-project/1">
-            <name>xy_plateform</name>
+            <name>xy_platform</name>
             <creation-uuid>352e5c3c-7a49-46d3-81b8-6a623f40475f</creation-uuid>
             <make-project-type>0</make-project-type>
             <c-extensions>c</c-extensions>
